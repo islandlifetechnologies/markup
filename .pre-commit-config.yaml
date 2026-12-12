@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/islandlifetechnologies/gh_tools
+    rev: v1.1.7
+    hooks:
+      - id: monorepo
+        name: monorepo
+        priority: 1
+      - id: all
+        name: markup
+        args: ["--path=packages/markup"]
+        files: ^packages/markup/((.*/)?pubspec[^/]*|.*\.dart)$
+        priority: 2
+      - id: all
+        name: markup_common
+        args: ["--path=packages/markup_common"]
+        files: ^packages/markup_common/((.*/)?pubspec[^/]*|.*\.dart)$
+        priority: 2
+      - id: all
+        name: markup_mermaid
+        args: ["--path=packages/markup_mermaid"]
+        files: ^packages/markup_mermaid/((.*/)?pubspec[^/]*|.*\.dart)$
+        priority: 2
