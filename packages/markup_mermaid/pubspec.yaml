@@ -1,7 +1,7 @@
 name: markup_mermaid
 description: Plugin to process Mermaid diagrams within a markup document.
 homepage: https://github.com/islandlifetechnologies/markup/tree/main/packages/markup_mermaid
-version: 1.0.0+1
+version: 1.0.0+2
 
 resolution: workspace
 

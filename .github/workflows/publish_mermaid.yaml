@@ -38,6 +38,7 @@ jobs:
 
       - name: Compile Binary
         run: |
+          dart run build_runner build
           dart compile exe bin/markup_mermaid.dart -o bin/markup_mermaid
         working-directory: ./packages/markup_mermaid
 
@@ -111,6 +112,7 @@ jobs:
 
       - name: Compile Binary
         run: |
+          dart run build_runner build
           dart compile exe bin/markup_mermaid.dart -o bin/markup_mermaid
         working-directory: ./packages/markup_mermaid
 
@@ -160,6 +162,7 @@ jobs:
 
       - name: Compile Binary
         run: |
+          dart run build_runner build
           dart compile exe bin/markup_mermaid.dart -o bin/markup_mermaid.exe
         working-directory: ./packages/markup_mermaid
 

@@ -101,6 +101,7 @@ jobs:
 
       - name: Compile Binary
         run: |
+          dart run build_runner build
           dart compile exe bin/markup.dart -o bin/markup
         working-directory: ./packages/markup
 
@@ -150,6 +151,7 @@ jobs:
 
       - name: Compile Binary
         run: |
+          dart run build_runner build
           dart compile exe bin/markup.dart -o bin/markup.exe
         working-directory: ./packages/markup
 

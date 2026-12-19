@@ -47,12 +47,7 @@ class MermaidProcessor(
         environment: {'PUPPETEER_ARGS': '--no-sandbox'},
       );
 
-      logger.info('Sending diagram content.');
       logger.finest(diagramContent);
-      process.stdin.write(diagramContent);
-      await process.stdin.flush();
-      await process.stdin.close();
-
       logger.info('Waiting for process result.');
       final out = await utf8.decodeStream(process.stdout);
       final err = await utf8.decodeStream(process.stderr);
@@ -118,37 +113,49 @@ class MermaidProcessor(
       );
     }
 
-    final args = [
-      if (_params.backgroundColor != null) ...[
-        '--backgroundColor',
-        _params.backgroundColor,
-      ],
-      '--input',
-      '-',
-      if (_params.scale != null) ...['--scale', _params.scale],
-      if (_params.size != null) ...['--size', _params.size],
-      if (_params.theme != null) ...['--theme', _params.theme],
-      '--outputFormat',
-      outType,
-      '--output',
-      outFile.absolute.path,
-      '--puppeteerConfigFile',
-      pc.absolute.path,
-    ].map((arg) => arg.toString()).toList();
-
-    final content = await runner(
-      args: args,
-      diagramContent: diagramContent,
-      doc: doc,
-      fence: fence,
-      logger: logger,
-      outFile: outFile,
-      registry: registry,
-      title: _params.title,
+    final tempDir = registry.fs.systemTempDirectory.createTempSync(
+      'markup_mermaid_',
     );
+    try {
+      final inFile = tempDir.childFile('diagram.mmd');
+      inFile.writeAsStringSync(diagramContent, flush: true);
 
-    logger.finer('Output:\n$content');
-    return MarkupOutput.fromSection(content, section: section);
+      final args = [
+        if (_params.backgroundColor != null) ...[
+          '--backgroundColor',
+          _params.backgroundColor,
+        ],
+        '--input',
+        inFile.absolute.path,
+        if (_params.scale != null) ...['--scale', _params.scale],
+        if (_params.size != null) ...['--size', _params.size],
+        if (_params.theme != null) ...['--theme', _params.theme],
+        '--outputFormat',
+        outType,
+        '--output',
+        outFile.absolute.path,
+        '--puppeteerConfigFile',
+        pc.absolute.path,
+      ].map((arg) => arg.toString()).toList();
+
+      final content = await runner(
+        args: args,
+        diagramContent: diagramContent,
+        doc: doc,
+        fence: fence,
+        logger: logger,
+        outFile: outFile,
+        registry: registry,
+        title: _params.title,
+      );
+
+      logger.finer('Output:\n$content');
+      return MarkupOutput.fromSection(content, section: section);
+    } finally {
+      if (tempDir.existsSync()) {
+        tempDir.deleteSync(recursive: true);
+      }
+    }
   }
 }
 
