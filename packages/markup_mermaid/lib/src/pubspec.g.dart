@@ -10,7 +10,7 @@ const _$pubspec = (
   name: "markup_mermaid",
   description: "Plugin to process Mermaid diagrams within a markup document.",
   homepage: "https://github.com/islandlifetechnologies/markup/tree/main/packages/markup_mermaid",
-  version: "1.0.0",
+  version: "1.0.0+1",
   resolution: "workspace",
   environment: (sdk: "^3.13.0"),
   executables: (markupMermaid: "markup_mermaid"),

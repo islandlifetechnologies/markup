@@ -10,7 +10,7 @@ const _$kPubspec = (
   name: "markup",
   description: "Automated processing for Markdown files to simplify documentation creation and maintenance.",
   homepage: "https://github.com/islandlifetechnologies/markup/tree/main/packages/markup",
-  version: "1.1.0",
+  version: "1.1.0+1",
   resolution: "workspace",
   environment: (sdk: "^3.13.0"),
   executables: (markup: "markup"),
